@@ -653,7 +653,7 @@ class TestOpenPathHandler(unittest.TestCase):
         self.assertIn("outside", result["error"])
 
     @patch("os.path.exists", return_value=True)
-    @patch("os.startfile")
+    @patch("os.startfile", create=True)
     def test_windows_file_mode_calls_startfile(self, mock_startfile, _exists):
         with patch("sys.platform", "win32"):
             result = _gh.open_path_handler(_ALPHA, "file")
@@ -699,7 +699,7 @@ class TestOpenPathHandler(unittest.TestCase):
         self.assertEqual(args[0], "xdg-open")
 
     @patch("os.path.exists", return_value=True)
-    @patch("os.startfile", side_effect=OSError("permission denied"))
+    @patch("os.startfile", create=True, side_effect=OSError("permission denied"))
     def test_launch_failure_returns_error(self, _startfile, _exists):
         with patch("sys.platform", "win32"):
             result = _gh.open_path_handler(_ALPHA, "file")

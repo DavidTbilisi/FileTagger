@@ -108,6 +108,7 @@ from .app.sendto.handler import (
 # hotkey service imports `ctypes.wintypes` (Windows-only) at module load, so a
 # top-level import here would break `import filetagger.cli` on Linux/macOS.
 from filetagger import runtime
+from filetagger.licensing import require_pro
 
 
 try:
