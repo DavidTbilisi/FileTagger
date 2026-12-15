@@ -43,7 +43,7 @@ class TestRenderEventLine(unittest.TestCase):
     def test_moved_with_many_tags_shows_dest_and_ellipsis(self):
         ev = WatchEvent("moved", "/w/a.txt", True, tags=[f"t{i}" for i in range(8)], dest="/w/sub/a.txt")
         line = handler._render_event_line(ev, "/w")
-        self.assertIn("a.txt  →  sub/a.txt", line)
+        self.assertIn("a.txt  →  " + os.path.join("sub", "a.txt"), line)
         self.assertIn("t5, …]", line)
         self.assertIn("✓", line)
 
