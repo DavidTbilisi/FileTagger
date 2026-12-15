@@ -54,10 +54,10 @@ FileTagger stores tags in a lightweight JSON sidecar (`~/file_tags.json`) — no
 ## 🚀 Installation
 
 ```bash
-pip install "git+https://github.com/DavidTbilisi/FileTagger.git"
+pip install filetagger-cli
 ```
 
-Not yet published on PyPI, so pip installs straight from GitHub.
+Upgrading from `tagmanager-cli`: `pip uninstall tagmanager-cli && pip install filetagger-cli`. The command is now `ftag` (was `tm`).
 
 Commands are available as both `ftag` (short) and `filetagger` (long form).
 
@@ -66,7 +66,7 @@ Commands are available as both `ftag` (short) and `filetagger` (long form).
 Watch mode requires [watchdog](https://pypi.org/project/watchdog/):
 
 ```bash
-pip install "filetagger-cli[watch] @ git+https://github.com/DavidTbilisi/FileTagger.git"
+pip install "filetagger-cli[watch]"
 # or separately
 pip install watchdog
 ```
@@ -84,7 +84,7 @@ pip install -e .
 To expose FileTagger to **Cursor**, **Claude Desktop**, **ChatGPT** (where local stdio is supported), **OpenAI Codex**, or any MCP client over stdio, install the optional SDK:
 
 ```bash
-pip install "filetagger-cli[mcp] @ git+https://github.com/DavidTbilisi/FileTagger.git"
+pip install "filetagger-cli[mcp]"
 # or, from a clone:
 pip install -e ".[mcp]"
 ```
