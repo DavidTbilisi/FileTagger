@@ -52,7 +52,7 @@ dependencies = [
 
 [project.optional-dependencies]
 mcp = [
-    "mcp>=1.4.0"
+    "mcp>=1.4.0,<2"
 ]
 watch = [
     "watchdog>=2.0.0"
@@ -60,7 +60,7 @@ watch = [
 test = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
-    "mcp>=1.4.0"
+    "mcp>=1.4.0,<2"
 ]
 dev = [
     "pytest>=7.0.0",

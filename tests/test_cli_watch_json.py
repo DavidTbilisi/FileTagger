@@ -26,6 +26,12 @@ class _DeadObserver:
 
 
 class TestCliWatchJson(unittest.TestCase):
+    def setUp(self):
+        # watch is a Pro command; these tests cover its JSON output, not the licence gate
+        p = patch("filetagger.cli.require_pro")
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_watch_json_no_watchdog(self):
         from filetagger.cli import app
 
