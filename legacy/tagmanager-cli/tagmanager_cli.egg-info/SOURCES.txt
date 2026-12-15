@@ -1,9 +1,0 @@
-README.md
-pyproject.toml
-tagmanager_shim.py
-tagmanager_cli.egg-info/PKG-INFO
-tagmanager_cli.egg-info/SOURCES.txt
-tagmanager_cli.egg-info/dependency_links.txt
-tagmanager_cli.egg-info/entry_points.txt
-tagmanager_cli.egg-info/requires.txt
-tagmanager_cli.egg-info/top_level.txt

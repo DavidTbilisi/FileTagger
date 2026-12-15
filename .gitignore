@@ -6,3 +6,4 @@ dist/*
 filetagger_cli.egg-info/*
 worker/node_modules/
 
+*.egg-info/
