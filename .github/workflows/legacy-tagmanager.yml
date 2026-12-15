@@ -1,0 +1,25 @@
+# Publish the final tagmanager-cli shim (legacy/tagmanager-cli) on a `tagmanager-cli-v*` tag.
+# Trusted publisher on PyPI project tagmanager-cli: repo FileTagger, workflow legacy-tagmanager.yml, no environment.
+# release.yml's `v*` tags never match `tagmanager-cli-v*`, so the two packages cannot cross-publish.
+name: legacy-tagmanager
+
+on:
+  push:
+    tags:
+      - "tagmanager-cli-v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade pip build
+      - run: python -m build legacy/tagmanager-cli --outdir dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

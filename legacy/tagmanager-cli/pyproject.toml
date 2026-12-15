@@ -1,0 +1,27 @@
+# Final tagmanager-cli release: a shim that installs filetagger-cli and keeps `tm` working.
+# Published by .github/workflows/legacy-tagmanager.yml on a `tagmanager-cli-v*` tag.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tagmanager-cli"
+version = "1.9.5"
+description = "Renamed to filetagger-cli. This release installs filetagger-cli; use the `ftag` command."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.7"
+dependencies = ["filetagger-cli>=2.0.0"]
+classifiers = ["Development Status :: 7 - Inactive"]
+
+[project.urls]
+Homepage = "https://github.com/davidtbilisi/FileTagger"
+"New package" = "https://pypi.org/project/filetagger-cli/"
+
+[project.scripts]
+tm = "tagmanager_shim:main"
+tagmanager = "tagmanager_shim:main"
+tm-mcp = "tagmanager_shim:mcp"
+
+[tool.setuptools]
+py-modules = ["tagmanager_shim"]

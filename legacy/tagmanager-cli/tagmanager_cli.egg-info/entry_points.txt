@@ -1,0 +1,4 @@
+[console_scripts]
+tagmanager = tagmanager_shim:main
+tm = tagmanager_shim:main
+tm-mcp = tagmanager_shim:mcp
